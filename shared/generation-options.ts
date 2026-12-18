@@ -282,7 +282,7 @@ function sortResolutions(values: string[]): string[] {
  * `/api/v1/media/models` row may omit `capabilities.audio`; default the toggle on. */
 const defaultAudioOnVideoModels: Record<string, true> = {
   'doubao-seedance-2-5-260628': true, 'doubao-seedance-2-5-flash-261115': true,
-  'doubao-seedance-2-6-261215': true, 'happywan': true,
+  'doubao-seedance-2-6-261215': true,
 };
 /** OpenDesign video models whose native audio has no off switch: wan-2.7 publishes no audio field,
  * and magi-2 publishes `generate_audio` as `enum: [true]` with default true. */

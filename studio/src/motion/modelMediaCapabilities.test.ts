@@ -86,7 +86,6 @@ describe('modelMediaCapabilities', () => {
       source: 'builtin',
     });
     expect(modelMediaCapabilities(video('doubao-seedance-2-6-261215'), en)).toEqual(['Native audio']);
-    expect(modelMediaCapabilities(video('happywan'), en)).toEqual(['Native audio']);
     expect(modelMediaCapabilities(video('magi-2'), en)).toEqual(['Native audio']);
     expect(modelMediaCapabilities(video('kling-4.5-preview'), en)).toEqual([]);
   });

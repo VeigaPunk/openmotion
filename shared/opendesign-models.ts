@@ -20,11 +20,11 @@ export const openDesignModels: readonly { modelId: string; label: string; modali
 
 export const openDesignModelLabel = (modelId: string) => openDesignModels.find(model => model.modelId === modelId)?.label;
 
-/** Fallback reference-image caps for OpenDesign image models when the live catalogue omits
- * `max_input_images` (measured 2026-11-20; schema cross-checked 2026-12-18). Seedream 5.5's public
- * description still says "up to 1 reference image", but its live edits schema publishes
- * `images.maxItems: 10` and `capabilities.max_input_images: 10`, which take precedence. */
+/** Most reference images each OpenDesign image model accepts on /images/edits, measured 2026-11-20
+ * ("OpenDesign API image model capabilities, tested"). Seedream 5.5 rejects two or more with HTTP 400.
+ * The live edits schema publishes `images.maxItems: 10`, while the description and the measurement
+ * say one reference image; keep the measured cap until a live request can settle it. */
 const openDesignImageReferenceCaps: Record<string, number> = {
-  'gpt-image-2.6-sunburst': 16, 'gpt-image-2.6-flare': 16, 'seedream-5.0-flash': 10, 'seedream-5.5': 10,
+  'gpt-image-2.6-sunburst': 16, 'gpt-image-2.6-flare': 16, 'seedream-5.0-flash': 10, 'seedream-5.5': 1,
 };
 export const openDesignImageReferenceCap = (modelId: string) => Object.hasOwn(openDesignImageReferenceCaps, modelId) ? openDesignImageReferenceCaps[modelId] : undefined;

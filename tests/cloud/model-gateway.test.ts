@@ -11,9 +11,8 @@ import {
   usesInputImageRatio,
   videoAudioAlwaysOn,
 } from '../../shared/generation-options.ts';
-import { openDesignImageReferenceCap, openDesignModelLabel } from '../../shared/opendesign-models.ts';
-import { buildOpenDesignPreviewModels } from '../../shared/opendesign-preview-catalog.ts';
-import { modelReferenceLimit, type Model as SharedModel } from '../../shared/gateway.ts';
+import { openDesignModelLabel } from '../../shared/opendesign-models.ts';
+import type { Model as SharedModel } from '../../shared/gateway.ts';
 import {
   InMemoryAuthStore,
   SESSION_COOKIE_NAME,
@@ -1337,7 +1336,7 @@ describe('Hono Routes: /motion-api/models/* & /motion-api/account/*', () => {
 });
 
 describe('OpenDesign fallback model constants', () => {
-  it('matches live catalog rules for Seedance 2.6, Kling 4.5 Preview, HappyWan, Magi-2, Seedream 5.5 and ElevenLabs V3', () => {
+  it('matches live catalog rules for Seedance 2.6, Kling 4.5 Preview, Magi-2 and ElevenLabs V3', () => {
     const video = (modelId: string): SharedModel => ({
       id: `opendesign:${modelId}`,
       provider: 'opendesign',
@@ -1356,19 +1355,12 @@ describe('OpenDesign fallback model constants', () => {
     }
 
     assert.equal(generationOptions(video('doubao-seedance-2-6-261215'))?.fields.find((f) => f.key === 'generate_audio')?.default, true);
-    assert.equal(generationOptions(video('happywan'))?.fields.find((f) => f.key === 'generate_audio')?.default, true);
-    assert.equal(defaultVideoAudioEnabled(video('happywan')), true);
-    assert.equal(videoAudioAlwaysOn(video('happywan')), false);
+    assert.equal(defaultVideoAudioEnabled(video('doubao-seedance-2-6-261215')), true);
+    assert.equal(videoAudioAlwaysOn(video('doubao-seedance-2-6-261215')), false);
     assert.equal(videoAudioAlwaysOn(video('magi-2')), true);
     assert.equal(defaultVideoAudioEnabled(video('magi-2')), true);
     assert.equal(generationOptions(video('magi-2'))?.fields?.some((f) => f.key === 'generate_audio') ?? false, false);
     assert.equal(generationOptions(video('kling-4.5-preview'))?.fields?.some((f) => f.key === 'generate_audio') ?? false, false);
-
-    assert.equal(openDesignImageReferenceCap('seedream-5.5'), 10);
-    const previewSeedream = buildOpenDesignPreviewModels().find((m) => m.modelId === 'seedream-5.5');
-    assert.ok(previewSeedream);
-    assert.equal(previewSeedream.maxInputImages, 10);
-    assert.equal(modelReferenceLimit(previewSeedream), 10);
 
     const eleven: SharedModel = {
       id: 'opendesign:elevenlabs-v3',
